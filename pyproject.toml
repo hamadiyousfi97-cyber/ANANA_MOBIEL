@@ -1,0 +1,34 @@
+[project]
+name = "anana-social"
+version = "1.0.0"
+requires-python = ">=3.12"
+authors = [
+    { name = "Yassin Yassin", email = "yassin12yassin123k@gmail.com" }
+]
+dependencies = [
+    "flet",
+    "httpx2",
+    "flet-audio",
+    "flet-video",
+    "flet-secure-storage"
+]
+description = "A mobile-first social network for sharing stories, posts and conversations."
+
+[dependency-groups]
+dev = [
+    "flet-cli",
+    "flet-desktop",
+    "flet-web"
+]
+
+[tool.flet.metadata]
+title = "ANANA Social"
+
+[tool.flet]
+org = "dev.flet"
+company = "Yassin Yassin"
+copyright = "Copyright (C) 2026 by Yassin Yassin"
+product = "ANANA Social"
+
+[tool.flet.app]
+path = "src"

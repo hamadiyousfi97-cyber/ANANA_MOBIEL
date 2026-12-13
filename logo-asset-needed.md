@@ -1,0 +1,1 @@
+ANANA's official logo was not included with the project brief. Add the supplied official logo artwork here as `logo.png` (or update the brand image path in the UI). The app intentionally does not invent a substitute logo.
