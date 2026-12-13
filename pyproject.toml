@@ -31,4 +31,4 @@ copyright = "Copyright (C) 2026 by Yassin Yassin"
 product = "ANANA Social"
 
 [tool.flet.app]
-path = "src"
+path = "."
