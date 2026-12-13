@@ -1,0 +1,50 @@
+
+name: Build ANANA APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Restore original project structure
+        run: |
+          ZIP_FILE="$(find . -maxdepth 1 -type f -iname 'Download.zip' -print -quit)"
+          if [ -z "$ZIP_FILE" ]; then
+            echo "Download.zip not found"
+            exit 1
+          fi
+
+          mkdir -p /tmp/anana-original
+          unzip -q "$ZIP_FILE" -d /tmp/anana-original
+
+          PROJECT_DIR="$(find /tmp/anana-original -type f -name pyproject.toml -print -quit | xargs dirname)"
+
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "pyproject.toml not found inside ZIP"
+            exit 1
+          fi
+
+          cp -a "$PROJECT_DIR"/. .
+
+      - name: Build APK
+        id: build
+        uses: flet-dev/flet-build-action@v1
+        with:
+          target: apk
+          runner-python-version: "3.12"
+          bundled-python-version: "3.12"
+          build-number: ${{ github.run_number }}
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.build.outputs.archive-path }}
+          archive: false
+          if-no-files-found: error
+          
